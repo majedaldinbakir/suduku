@@ -1,46 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Sudoku Game</title>
-  <style>
-    table {
-      border-collapse: collapse;
-      margin: 20px auto;
-    }
-
-    td {
-      border: 1px solid #888;
-      width: 40px;
-      height: 40px;
-      text-align: center;
-    }
-
-    input {
-      width: 100%;
-      height: 100%;
-      font-size: 18px;
-      text-align: center;
-      border: none;
-    }
-
-    .fixed {
-      background-color: #ddd;
-    }
-
-    td:nth-child(3), td:nth-child(6),
-    tr:nth-child(3) td, tr:nth-child(6) td {
-      border-right: 2px solid black;
-      border-bottom: 2px solid black;
-    }
-  </style>
+  <link rel="stylesheet" href="styles/style.css">
 </head>
+
 <body>
-  <h2 style="text-align:center;">Sudoku Game</h2>
-  <div id="sudoku-container"></div>
+  <h2 id="header">Sudoku Game</h2>
+  <div id="sudoku-container">
+    <div id="start-screen">
+      <h1>Select Difficulty</h1>
+      <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="difficult">Difficult</option>
+      </select>
 
-  <script src="src/sudoku.js"></script>
+      <button id="startBtn">Start Game</button>
+    </div>
+    <div id="game-screen" style="display: none;">
+      <table class="sudoku-board">
+        <tbody>
 
-  </script>"
+          <tr>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+          </tr>
+          <tr>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+          </tr>
+          <tr>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+          </tr>
+          <tr>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+          </tr>
+          <tr>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+          </tr>
+          <tr>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+          </tr>
+          <tr>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+          </tr>
+          <tr>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+          </tr>
+          <tr>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+            <td><input name="sudoku-cell" type="text" pattern="[0-9]" maxlength="1" class="sudoku-cell"></td>
+          </tr>
+
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="dist/sudoku.js"></script>
+
+  </script>
 </body>
+
 </html>

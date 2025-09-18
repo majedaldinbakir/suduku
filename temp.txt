@@ -1,0 +1,11 @@
+variables:
+  data storage contains a 2d 9 x 9 array of json objects
+    each object has the following attributes:
+      - the current value as numeric value
+      - isorigin as a boolean
+      - note as numeric value
+      - warning as text
+
+
+methods: 
+  validate if 

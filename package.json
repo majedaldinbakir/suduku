@@ -1,0 +1,11 @@
+{
+  "name": "sudoku-project",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node dist/sudoku.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2"
+  }
+}
